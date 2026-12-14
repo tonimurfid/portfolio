@@ -1,205 +1,254 @@
 export const PROFILE = {
   name: 'Fatoni Murfid Syaafii',
-  shortName: 'Fatoni M. Syaafii',
-  role: 'AI / ML Engineer',
+  role: 'AI/ML Engineer and Researcher',
   location: 'Malang, Indonesia',
   email: 'fatonimurfids@gmail.com',
   github: 'https://github.com/tonimurfid',
   linkedin: 'https://www.linkedin.com/in/fatoni-murfid-syaafii/',
+  orcid: 'https://orcid.org/0009-0007-2195-9615',
+  orcidId: '0009-0007-2195-9615',
   cvUrl: '/cv.pdf',
+  researchCvUrl: '/cv-research.pdf',
   photoUrl: '/profile.jpeg',
-  photoCaption: 'Universitas Brawijaya · Informatics ’23 · GPA 3.97',
-  headlineLead: 'Designing production AI systems—',
-  headlineItalic: 'from research prototypes to scalable deployment.',
+  photoCaption: 'Universitas Brawijaya, Informatics Engineering (GPA 3.97 / 4.00)',
   summary:
-    'AI Engineer combining machine learning, software engineering, and product thinking. Focused on agentic LLM pipelines, RAG architectures, and computer vision models that hold up in production.',
+    'AI/ML Engineer and Research Assistant at Universitas Brawijaya. I build production agentic LLM pipelines, RAG systems, medical and dental imaging models, and multimodal VLM evaluations.',
 }
 
-export const HERO_METRICS = [
+export const HERO_HIGHLIGHTS = [
   {
-    value: '1 wk → 5 min',
-    label: 'FSD document automation',
-    context: 'PT. DOT Indonesia · 100+ pages',
+    value: '1 wk -> 5 min',
+    label: 'FSD automation at PT. DOT Indonesia (100+ pages, -25% LLM cost)',
   },
   {
-    value: '−25%',
-    label: 'LLM API cost reduction',
-    context: 'Context filtering & hash caching',
+    value: '3 papers',
+    label: '1 accepted at IEEE ITIS 2026, 2 submitted (EJGD and IAPO)',
   },
   {
-    value: '3×',
-    label: 'GEMASTIK Finalist',
-    context: 'Data Mining · XVII · XVIII · XIX',
-  },
-  {
-    value: 'IEEE',
-    label: 'Accepted ML research',
-    context: '2026 IEEE 12th ITIS · WGAN-GP',
+    value: '3x Finalist',
+    label: 'GEMASTIK Data Mining XVII, XVIII, and XIX (KEMENDIKTI)',
   },
 ]
 
+export const WORK_CATEGORIES = ['All', 'LLM & Agents', 'Medical & VLM', 'Production ML']
+
 export const SELECTED_WORK = [
   {
-    index: '01',
+    id: 'dot-fsd',
+    category: 'LLM & Agents',
     title: 'Agentic FSD Generation Pipeline',
     organization: 'PT. DOT Indonesia',
     year: '2026',
-    metric: '1 wk → 5 min',
-    metricNote: '−25% LLM API cost',
+    metric: '1 wk -> 5 min',
+    metricNote: '-25% LLM API cost',
     description:
-      'Built an agentic LLM workflow that automates 100+ page Functional Specification Documents across 16 modules and 3 production knowledge bases. Engineered context filtering, prompt optimization, and hash-based module caching for instant incremental regeneration.',
-    stack: ['Agentic LLM', 'RAG', 'Hash Caching', 'Python'],
+      'Built an agentic LLM workflow that automates 100+ page Functional Specification Documents across 16 modules and 3 production knowledge bases. Engineered context filtering, prompt optimization, and hash-based module caching for deterministic incremental regeneration.',
+    stack: ['Agentic LLM', 'Multi-KB RAG', 'Hash Caching', 'Python'],
     links: [],
-    status: 'Internal · Production',
+    status: 'Internal production system',
   },
   {
-    index: '02',
-    title: 'Kulkita — Food Spoilage Prediction & MLOps',
-    organization: 'Co-Founder · UB Coffee Pilot',
+    id: 'code-medgemma',
+    category: 'Medical & VLM',
+    title: 'COde x MedGemma 1.5: Dental VLM Adaptation & Benchmark Audit',
+    organization: 'Applied Multimodal Research',
+    year: '2026',
+    metric: '245 overlapping IDs found',
+    metricNote: 'QLoRA on MedGemma-1.5-4B-IT',
+    description:
+      'Audited the published COde dental VLM benchmark (8,175 train / 600 test visits), uncovering 245 overlapping patient IDs across official splits and bilingual (EN/ZH) multi-label vs. singleton target mismatches. Built a patient-disjoint QLoRA fine-tuning pipeline with bilingual 6-class mapping and multi-image preflight checks while keeping the 600 official test visits quarantined.',
+    stack: ['MedGemma 1.5', 'QLoRA', 'PyTorch', 'VLM Evaluation'],
+    links: [
+      {
+        label: 'GitHub Repository',
+        href: 'https://github.com/tonimurfid/medgemma-code-dental-vlm',
+      },
+    ],
+    status: 'Open source research',
+  },
+  {
+    id: 'kulkita',
+    category: 'Production ML',
+    title: 'Kulkita: Food Spoilage Prediction & MLOps',
+    organization: 'Co-Founder, UB Coffee Pilot',
     year: '2025',
     metric: 'MAE 3.1',
     metricNote: 'Azure Container Apps',
     description:
-      'Designed and deployed a food spoilage prediction model into a live production pilot at UB Coffee as part of a 6-person team. Owned production AI infrastructure monitoring for availability and stability; awarded 1st Place at Hackathon elevAIte and Top 3 AI-Based Social Innovations.',
+      'Trained and deployed a food spoilage prediction model into a live production pilot at UB Coffee as part of a 6-person team. Owned production AI infrastructure monitoring for service availability and inference stability; awarded 1st Place at Hackathon elevAIte and Top 3 AI-Based Social Innovations.',
     stack: ['Regression', 'Azure Container Apps', 'FastAPI', 'Docker'],
     links: [],
-    status: 'Production Pilot · SaaS',
+    status: 'Live pilot deployment',
   },
   {
-    index: '03',
-    title: 'WGAN-GP Mpox Skin-Lesion Synthesis',
-    organization: '2026 IEEE 12th ITIS Research',
-    year: '2026',
-    metric: 'Multi-Seed Eval',
-    metricNote: 'Low-sample medical AI',
-    description:
-      'Investigated generative data augmentation for scarce monkeypox skin-lesion datasets using WGAN-GP, systematically evaluating multi-seed stability and fidelity under limited training data.',
-    stack: ['PyTorch', 'WGAN-GP', 'Medical Imaging'],
-    links: [
-      {
-        label: 'Letter of Acceptance',
-        href: 'https://drive.google.com/file/d/1LiVbCUpvtg3zurouUYihznV3sgwojrvY/view?usp=sharing',
-      },
-    ],
-    status: 'Accepted · IEEE ITIS 2026',
-  },
-  {
-    index: '04',
-    title: 'Krowten Academic RAG Chatbot',
-    organization: 'Academic Learning System',
+    id: 'krowten',
+    category: 'LLM & Agents',
+    title: 'Krowten: Two-Stage Academic RAG & Reranking System',
+    organization: 'FILKOM Universitas Brawijaya',
     year: '2025',
-    metric: 'RAG + Rerank',
-    metricNote: 'Networking & Cybersecurity',
+    metric: 'RAG + Reranking',
+    metricNote: 'Page-level citations',
     description:
-      'Engineered an academic question-answering chatbot for computer networking and cybersecurity coursework, pairing retrieval-augmented generation with a reranking stage to improve citation precision for student learning.',
-    stack: ['RAG', 'Reranking', 'ChromaDB', 'FastAPI'],
+      'Built a coursework Q&A assistant for Computer Networking and Cybersecurity using ChromaDB dense retrieval and cross-encoder reranking, enforcing textbook edition and page-level citations.',
+    stack: ['ChromaDB', 'Cross-Encoder Reranking', 'FastAPI', 'Docker', 'Nginx'],
     links: [
       {
-        label: 'Live / Project',
+        label: 'Live Project',
         href: 'https://bit.ly/krowten',
       },
       {
-        label: 'GitHub Repo',
+        label: 'GitHub Repository',
         href: 'https://github.com/tonimurfid/chatbot_matkul_network',
       },
     ],
     status: null,
   },
   {
-    index: '05',
-    title: 'Noventis — AI Pipeline Architecture',
-    organization: 'PM AI · Technical Specification',
+    id: 'noventis',
+    category: 'Production ML',
+    title: 'Noventis: Automated Data Analysis Pipeline',
+    organization: 'PM AI, Technical Specification',
     year: '2025',
-    metric: 'System Blueprint',
-    metricNote: 'Requirements & flow',
+    metric: 'Pipeline Blueprint',
+    metricNote: 'Automated EDA spec',
     description:
-      'Led technical requirement definition as PM AI, translating product objectives into an end-to-end AI pipeline architecture and execution flow ready for engineering implementation.',
-    stack: ['AI Product Spec', 'Pipeline Design', 'LLM Systems'],
+      'Prepared technical requirements as PM AI and designed the end-to-end automated exploratory data analysis pipeline concept and execution flow implemented by the engineering team.',
+    stack: ['Technical Spec', 'Pipeline Design', 'Python', 'LLM Systems'],
     links: [
       {
         label: 'Live App',
         href: 'https://noventis-fe.vercel.app/',
       },
     ],
-    status: 'Architecture & PM Spec',
+    status: 'Architecture and PM spec',
   },
 ]
 
 export const EXPERIENCES = [
   {
-    period: 'Mar 2026 – Jul 2026',
+    period: 'Mar 2026 - Jul 2026',
     location: 'Malang, Indonesia',
     company: 'PT. DOT Indonesia',
     role: 'AI Engineer Intern',
-    distinction: 'Best Intern · Engineering Category',
+    distinction: 'Best Intern, Engineering Category',
     highlights: [
-      'Built an agentic LLM pipeline automating 100+ page FSD document generation, cutting manual effort from 1 week to 5 minutes across 16 modules and 3 production knowledge bases.',
-      'Reduced LLM API costs by ~25% via context filtering, prompt optimization, and hash-based module caching for instant incremental regeneration.',
-      'Awarded Best Intern (Engineering Category) for achieving the highest final evaluation score across performance and discipline.',
+      'Built an agentic LLM pipeline automating 100+ page FSD document generation, cutting drafting time from 1 week to 5 minutes across 16 modules and 3 production knowledge bases.',
+      'Cut LLM API costs by ~25% via context filtering, prompt optimization, and hash-based module caching for deterministic incremental regeneration.',
+      'Named Best Intern (Engineering Category) for the highest final evaluation score across technical delivery and attendance discipline.',
     ],
   },
   {
-    period: 'Dec 2025 – Feb 2026',
+    period: 'Sep 2024 - Present',
+    location: 'Malang, Indonesia',
+    company: 'Faculty of Computer Science (FILKOM), Universitas Brawijaya',
+    role: 'AI Research Assistant',
+    distinction: 'Medical and Dental Imaging, Generative AI',
+    highlights: [
+      'Curated 1,573 adult dental panoramic radiographs across FKG UB (313) and IIUM Malaysia (1,260) via SHA-256 deduplication and perceptual-hash grouping (1,505 groups), running a 3-seed bidirectional EfficientNet-B4 thesis study with Grad-CAM audits that measured Balanced Accuracy drops from 83.24% to 76.81% on IIUM and 94.15% to 60.50% on FKG UB.',
+      'Ran 18 controlled WGAN-GP runs (6 fixed seeds x 3 LR ratios) on 284 Mpox lesion images (27 group-disjoint hold-out), pairing split-aware KID (best 0.161 +/- 0.003 vs. 0.008 real-real calibration) and PRDC coverage with NN-SSIM/pHash proximity checks (IEEE ITIS 2026, first author).',
+      'Led ML/DL model training and experimentation for a UB/IIUM study classifying TMJ condylar osseous changes on CT scans, submitted to the European Journal of General Dentistry (EJGD).',
+    ],
+  },
+  {
+    period: 'Dec 2025 - Feb 2026',
     location: 'Remote',
     company: 'Ramir Consulting',
     role: 'AI Engineer',
     distinction: null,
     highlights: [
-      'Developed an AI-powered accounting system automating financial statement generation at 80% accuracy—covering journals, ledger postings, trial balances, and post-closing workflows.',
-      'Designed validation mechanisms to enforce transaction classification accuracy, financial consistency, and accounting-standard compliance.',
+      'Built an automated accounting pipeline covering journals, ledger postings, trial balances, and post-closing statements at 80% accuracy.',
+      'Designed rule-and-model validation layers to enforce transaction classification accuracy, financial consistency, and accounting-standard compliance.',
     ],
   },
   {
-    period: 'Sep 2025 – Dec 2025',
+    period: 'Sep 2025 - Dec 2025',
     location: 'Malang, Indonesia',
     company: 'Kulkita',
     role: 'ML Engineer & Co-Founder',
     distinction: null,
     highlights: [
-      'Developed and deployed a food spoilage prediction model achieving MAE 3.1, executing a live production pilot at UB Coffee on Azure Container Apps in a 6-person team.',
-      'Maintained and monitored production AI infrastructure for high availability and stable inference throughout the pilot phase.',
+      'Trained and deployed a food spoilage prediction model achieving MAE 3.1, running a live production pilot at UB Coffee on Azure Container Apps within a 6-person team.',
+      'Maintained and monitored production AI infrastructure to keep service availability and runtime performance stable throughout the pilot phase.',
     ],
   },
   {
-    period: 'Sep 2025 – Nov 2025',
+    period: 'Sep 2025 - Nov 2025',
     location: 'Remote',
     company: 'Agroplus.id',
-    role: 'AI / ML Engineer',
+    role: 'AI/ML Engineer',
     distinction: null,
     highlights: [
-      'Built a MobileNet-based plant disease image classification model achieving 92% accuracy.',
-      'Deployed production ML inference services to VPS infrastructure with FastAPI and custom networking for reliable access and scalability.',
+      'Trained a MobileNet plant disease image classification model reaching 92% accuracy.',
+      'Deployed REST inference APIs to Linux VPS environments using FastAPI with custom networking for reliable endpoint access.',
     ],
   },
   {
-    period: 'Sep 2024 – Feb 2025',
+    period: 'Oct 2024 - Feb 2025',
     location: 'Remote & Penang, Malaysia',
-    company: 'School of Internet (SOI) Asia',
-    role: 'ML Research Assistant · Community Based Research',
+    company: 'School of Internet (SOI) Asia, Universiti Sains Malaysia (USM)',
+    role: 'Machine Learning Researcher (CBR 2)',
     distinction: null,
     highlights: [
-      'Improved cybersecurity attack detection by +17% F1 score—reaching 0.85 final F1—through optimized cross-domain adaptation across heterogeneous datasets.',
-      'Designed and ran comparative experiments evaluating domain adaptation strategies on real-world network threat traffic.',
+      'Raised cross-domain network intrusion detection by +17% F1 (reaching 0.85 F1) using the ADAPT domain adaptation library (including CORAL) across heterogeneous traffic datasets including UNSW-NB15.',
+      'Ran cross-domain feature and model ablations to measure detection transfer under distribution shift.',
     ],
   },
 ]
 
-export const PUBLICATION = {
-  venue: '2026 IEEE 12th Information Technology International Seminar (ITIS)',
-  date: 'October 2026',
-  title: 'Multi-Seed Evaluation of WGAN-GP for Mpox Skin-Lesion Synthesis Under Limited Data',
-  summary:
-    'Empirical evaluation of Wasserstein GAN with Gradient Penalty (WGAN-GP) stability across random seeds for synthesizing Mpox dermatological imagery in low-data regimes.',
-  loaUrl: 'https://drive.google.com/file/d/1LiVbCUpvtg3zurouUYihznV3sgwojrvY/view?usp=sharing',
-}
+export const RESEARCH_INTERESTS = [
+  'Computer Vision',
+  'Medical & Dental Imaging',
+  'Cross-Institutional Domain Generalization & External Validation',
+  'Data-Efficient Generative Modeling',
+  'Multimodal Vision-Language Models (VLMs)',
+  'Agentic LLM & RAG Systems',
+]
+
+export const PUBLICATIONS = [
+  {
+    status: 'Accepted',
+    venue: '2026 IEEE 12th Information Technology International Seminar (ITIS)',
+    date: 'Oct 2026',
+    authors: 'F. M. Syaafii and C. Dewi',
+    title: 'Multi-Seed Evaluation of WGAN-GP for Mpox Skin-Lesion Synthesis Under Limited Data',
+    summary:
+      '18 controlled WGAN-GP runs (6 fixed seeds x 3 LR ratios) on 284 Mpox lesion images with a 27-image group-disjoint hold-out, pairing split-aware KID (best 0.161 +/- 0.003 vs. 0.008 real-real calibration) and PRDC coverage with NN-SSIM and pHash memorization checks.',
+    linkLabel: 'View Letter of Acceptance (LOA)',
+    linkUrl: 'https://drive.google.com/file/d/1LiVbCUpvtg3zurouUYihznV3sgwojrvY/view?usp=sharing',
+  },
+  {
+    status: 'Submitted, With Editor',
+    venue: 'European Journal of General Dentistry (EJGD)',
+    date: 'Nov 2026',
+    authors: 'A. B. Ghazali et al. (incl. F. M. Syaafii)',
+    title: 'Deep Learning Classification of Temporomandibular Joint Condylar Osseous Changes on Computed Tomography',
+    summary:
+      'Joint UB and IIUM Malaysia clinical imaging study evaluating deep learning models for classifying TMJ condylar osseous changes on CT scans.',
+    linkLabel: null,
+    linkUrl: null,
+  },
+  {
+    status: 'Submitted',
+    venue: 'Bulletin of the International Association for Paleodontology',
+    date: 'Dec 2026',
+    authors: 'A. Swastirani et al. (incl. F. M. Syaafii)',
+    title: 'Mandibular Morphometric Differences by Sex and Deep Learning-Based Sex Classification Using Panoramic Radiographs',
+    summary:
+      'Cross-institutional study combining mandibular morphometry with deep learning sex classification on adult dental panoramic radiographs.',
+    linkLabel: null,
+    linkUrl: null,
+  },
+]
 
 export const EDUCATION = {
   institution: 'Universitas Brawijaya',
+  faculty: 'Faculty of Computer Science (FILKOM UB)',
   degree: 'B.Sc. in Informatics Engineering',
-  period: '2023 – Present',
+  period: 'Aug 2023 - Expected Jan 2027',
   location: 'Malang, Indonesia',
   gpa: '3.97 / 4.00',
-  note: 'Faculty of Computer Science (FILKOM UB) · Focus on Artificial Intelligence, Machine Learning, and Competitive Data Science.',
+  thesis: 'Sex Classification Based on Adult Dental Panoramic Radiographs Using EfficientNet-B4',
+  coursework: 'Machine Learning, Deep Learning, Computer Vision, Data Mining, Probability & Statistics, Networks.',
 }
 
 export const CERTIFICATION = {
@@ -211,61 +260,88 @@ export const CERTIFICATION = {
 
 export const COMPETITIONS = [
   {
-    date: '2024 – 2026',
-    award: '3× National Finalist',
-    event: 'Data Mining — GEMASTIK XVII, XVIII, XIX',
-    scope: 'Domain adaptation, health consultation transcription, facial gesture recognition',
+    date: '2024 - 2026',
+    award: '3x National Finalist',
+    event: 'Data Mining: GEMASTIK XVII, XVIII, XIX',
+    scope: 'Cross-domain YOLOv8, health consultation ASR, facial gesture recognition',
     organizer: 'KEMENDIKTI',
   },
   {
     date: 'Oct 2025',
     award: '2nd Winner',
     event: 'Samsung Solve for Tomorrow 2025',
-    scope: 'AI/ML Engineer · IoT-based fruit freshness prediction system',
+    scope: 'AI/ML Engineer, IoT-based fruit freshness prediction system',
     organizer: 'Samsung Indonesia',
   },
   {
     date: 'Aug 2025',
     award: 'Top 3 Winner',
     event: 'AI-Based Social Innovations',
-    scope: 'AI/ML Engineer · Production maintenance & pilot deployment for Kulkita',
+    scope: 'AI/ML Engineer, maintaining Kulkita production pilot',
     organizer: 'Yayasan BUMN & Microsoft IDN',
   },
   {
     date: 'Jun 2025',
     award: '1st Place',
     event: 'Hackathon elevAIte Indonesia Brawijaya Hub',
-    scope: 'AI/ML Engineer · Food spoilage prediction system (Kulkita)',
+    scope: 'AI/ML Engineer, food spoilage prediction system (Kulkita)',
     organizer: 'Microsoft IDN & Biji-biji Initiative',
   },
   {
     date: 'Jun 2025',
     award: '4th Place',
     event: 'Data Mining FIT Competition 2025',
-    scope: 'R&D · Marine waste object detection built from scratch',
+    scope: 'R&D, marine waste object detection from scratch',
     organizer: 'UKSW',
   },
 ]
 
 export const SKILL_GROUPS = [
   {
-    category: 'Programming Languages',
+    category: 'Programming',
     items: ['Python', 'SQL', 'Java'],
   },
   {
-    category: 'AI & Machine Learning',
-    items: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'Hugging Face'],
+    category: 'Deep Learning & Research',
+    items: [
+      'PyTorch',
+      'TensorFlow',
+      'Scikit-learn',
+      'Hugging Face',
+      'VLMs (MedGemma, QLoRA)',
+      'Computer Vision (EfficientNet, ResNet, YOLOv8, MobileNet, Grad-CAM)',
+      'WGAN-GP',
+      'Domain Adaptation & External Validation',
+    ],
   },
   {
-    category: 'MLOps & Deployment',
-    items: ['Docker', 'FastAPI', 'Azure Container Apps', 'MLflow', 'Weights & Biases', 'Git / GitHub'],
+    category: 'LLM & Retrieval Systems',
+    items: [
+      'Agentic LLM Pipelines',
+      'Multi-KB RAG',
+      'Cross-Encoder Reranking',
+      'Prompt Optimization',
+      'Context Filtering',
+      'Hash Caching',
+    ],
   },
   {
-    category: 'Data & Vector Databases',
-    items: ['PostgreSQL', 'MongoDB', 'Chroma (Vector DB)'],
+    category: 'MLOps, Backend & Data',
+    items: [
+      'FastAPI',
+      'Docker',
+      'Nginx',
+      'Azure Container Apps',
+      'Linux VPS',
+      'MLflow',
+      'Weights & Biases',
+      'PostgreSQL',
+      'MongoDB',
+      'ChromaDB',
+    ],
   },
   {
-    category: 'Environment & AI Tooling',
-    items: ['Linux (Ubuntu)', 'VS Code', 'Google Colab', 'Claude Code', 'Codex CLI'],
+    category: 'Environment & Tooling',
+    items: ['Linux (Ubuntu)', 'Git / GitHub', 'VS Code', 'Google Colab', 'Claude Code', 'Codex CLI'],
   },
 ]

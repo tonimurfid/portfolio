@@ -5,7 +5,7 @@ const NAV_ITEMS = [
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
-  { id: 'awards', label: 'Awards' },
+  { id: 'awards', label: 'Competitions' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -66,26 +66,24 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-200 ${
-        scrolled
-          ? 'bg-paper/92 backdrop-blur-md border-b border-rule'
-          : 'bg-paper border-b border-transparent'
+      className={`sticky top-0 z-50 bg-canvas transition-colors duration-200 ${
+        scrolled ? 'border-b border-rule' : 'border-b border-transparent'
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6"
+        className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4"
       >
         <a
           href="#top"
-          className="inline-flex items-baseline gap-2.5 text-ink hover:text-accent transition-colors shrink-0"
+          className="min-h-[44px] inline-flex items-center text-ink hover:text-accent transition-colors shrink-0"
         >
-          <span className="font-display text-xl sm:text-2xl tracking-tight leading-none whitespace-nowrap">
+          <span className="font-display font-semibold text-lg sm:text-xl tracking-[-0.02em] leading-none whitespace-nowrap">
             {PROFILE.name}
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6">
           {NAV_ITEMS.map(({ id, label }) => {
             const isActive = active === id
             return (
@@ -93,9 +91,9 @@ export default function Navbar() {
                 key={id}
                 href={`#${id}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`text-sm transition-colors py-1 ${
+                className={`min-h-[44px] inline-flex items-center text-sm whitespace-nowrap transition-colors px-1 ${
                   isActive
-                    ? 'text-ink font-medium underline underline-offset-8 decoration-accent decoration-2'
+                    ? 'text-ink font-semibold underline underline-offset-8 decoration-accent decoration-2'
                     : 'text-muted hover:text-ink'
                 }`}
               >
@@ -108,23 +106,26 @@ export default function Navbar() {
             href={PROFILE.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border border-rule-strong text-ink hover:border-ink hover:bg-ink hover:text-paper transition-colors"
+            className="ml-1 min-h-[44px] px-4 inline-flex items-center text-xs font-mono font-medium whitespace-nowrap shrink-0 border border-control-border text-ink hover:border-ink hover:bg-ink hover:text-canvas active:translate-y-px transition-colors"
           >
-            CV ↗
+            CV PDF
           </a>
         </div>
 
         <button
           type="button"
-          className="md:hidden p-2 -mr-2 text-ink min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+          className="md:hidden min-h-[44px] px-3 -mr-2 border border-control-border text-ink hover:border-ink active:bg-surface inline-flex items-center gap-2 transition-colors"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
         >
+          <span className="font-mono text-xs font-medium">
+            {menuOpen ? 'Close' : 'Menu'}
+          </span>
           <svg
-            width="22"
-            height="22"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -143,29 +144,40 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden bg-paper border-b border-rule px-5 sm:px-8 py-4 flex flex-col gap-1"
+          className="md:hidden bg-canvas border-b border-rule px-5 sm:px-8 py-4 flex flex-col gap-1"
         >
           {NAV_ITEMS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={() => setMenuOpen(false)}
-              className={`py-2.5 text-sm border-b border-rule/60 last:border-b-0 ${
+              className={`min-h-[44px] flex items-center text-sm border-b border-rule last:border-b-0 ${
                 active === id ? 'text-ink font-semibold' : 'text-muted'
               }`}
             >
               {label}
             </a>
           ))}
-          <a
-            href={PROFILE.cvUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-            className="mt-3 py-2.5 text-center text-xs font-mono uppercase tracking-wider border border-ink text-ink"
-          >
-            Download CV ↗
-          </a>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="min-h-[44px] inline-flex items-center justify-center text-xs font-mono font-medium border border-control-border text-ink hover:border-ink active:bg-surface"
+            >
+              General CV
+            </a>
+            <a
+              href={PROFILE.researchCvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="min-h-[44px] inline-flex items-center justify-center text-xs font-mono font-medium border border-control-border text-ink hover:border-ink active:bg-surface"
+            >
+              Research CV
+            </a>
+          </div>
         </div>
       )}
     </header>

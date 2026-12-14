@@ -29,9 +29,11 @@ export default function Contact() {
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return
 
     if (!ACCESS_KEY || ACCESS_KEY === 'your-access-key-here') {
-      const subject = encodeURIComponent(form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`)
+      const subject = encodeURIComponent(
+        form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`
+      )
       const body = encodeURIComponent(
-        `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`
+        `${form.message.trim()}\n\n- ${form.name.trim()} (${form.email.trim()})`
       )
       window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`
       setStatus('mailto')
@@ -62,70 +64,68 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-surface/55 border-t border-rule">
+    <section id="contact" className="py-16 sm:py-24 bg-surface border-t border-rule">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
           <div className="md:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted mb-2.5">
-              06 / Contact
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl leading-[1.08] tracking-[-0.01em] text-ink">
-              Let&apos;s build something reliable.
+            <h2 className="font-display font-bold text-3xl sm:text-4xl leading-[1.12] tracking-[-0.02em] text-ink">
+              Get in touch
             </h2>
             <p className="mt-4 text-[15px] leading-[1.68] text-muted">
-              Open to AI/ML Engineering roles, applied research collaborations, and production LLM
-              or Computer Vision consulting.
+              Open to AI/ML Engineering roles, research internships (medical imaging, VLMs, domain
+              generalization), and applied LLM or Computer Vision collaborations.
             </p>
 
             <div className="mt-8 pt-6 border-t border-rule">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted mb-2">
                 Direct Email
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="font-mono text-sm text-ink hover:text-accent transition-colors"
+                  className="min-h-[44px] inline-flex items-center font-mono text-sm text-ink hover:text-accent transition-colors"
                 >
                   {PROFILE.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="px-2.5 py-1 border border-rule-strong font-mono text-[11px] text-ink hover:border-ink transition-colors cursor-pointer"
+                  aria-live="polite"
+                  className="min-h-[44px] min-w-[44px] px-3.5 border border-control-border font-mono text-xs text-ink hover:border-ink hover:bg-canvas active:translate-y-px transition-colors"
                 >
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-4">
               <SocialIcons />
             </div>
           </div>
 
           <div className="md:col-span-7">
             {status === 'success' ? (
-              <div className="border border-rule bg-paper p-8" role="status">
-                <p className="font-mono text-xs uppercase tracking-wider text-status-ok font-medium">
+              <div className="border border-control-border bg-canvas p-8" role="status">
+                <p className="font-mono text-xs uppercase tracking-[0.06em] text-status-ok font-medium">
                   Message Received
                 </p>
                 <p className="mt-2 text-lg font-semibold text-ink">
                   Thanks for reaching out.
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  Your message has been delivered. I&apos;ll get back to you shortly.
+                  Your message has been delivered. I will get back to you shortly.
                 </p>
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-5 px-4 py-2 border border-rule-strong font-mono text-xs text-ink hover:border-ink transition-colors cursor-pointer"
+                  className="mt-5 min-h-[44px] px-4 border border-control-border font-mono text-xs text-ink hover:border-ink hover:bg-surface active:translate-y-px transition-colors"
                 >
                   Send Another Message
                 </button>
               </div>
             ) : status === 'mailto' ? (
-              <div className="border border-rule bg-paper p-8" role="status">
-                <p className="font-mono text-xs uppercase tracking-wider text-accent font-medium">
+              <div className="border border-control-border bg-canvas p-8" role="status">
+                <p className="font-mono text-xs uppercase tracking-[0.06em] text-accent font-medium">
                   Draft Opened in Mail Client
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -136,18 +136,18 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-5 px-4 py-2 border border-rule-strong font-mono text-xs text-ink hover:border-ink transition-colors cursor-pointer"
+                  className="mt-5 min-h-[44px] px-4 border border-control-border font-mono text-xs text-ink hover:border-ink hover:bg-surface active:translate-y-px transition-colors"
                 >
                   Reset Form
                 </button>
               </div>
             ) : status === 'error' ? (
-              <div className="border border-status-err/40 bg-paper p-8" role="alert">
-                <p className="font-mono text-xs uppercase tracking-wider text-status-err font-medium">
+              <div className="border border-status-err bg-canvas p-8" role="alert">
+                <p className="font-mono text-xs uppercase tracking-[0.06em] text-status-err font-medium">
                   Delivery Failed
                 </p>
                 <p className="mt-2 text-sm text-muted">
-                  Something went wrong sending the form. Please try again or email{' '}
+                  Something went wrong sending the form. Try again or email{' '}
                   <a href={`mailto:${PROFILE.email}`} className="text-ink underline">
                     {PROFILE.email}
                   </a>{' '}
@@ -156,7 +156,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-5 px-4 py-2 border border-rule-strong font-mono text-xs text-ink hover:border-ink transition-colors cursor-pointer"
+                  className="mt-5 min-h-[44px] px-4 border border-control-border font-mono text-xs text-ink hover:border-ink hover:bg-surface active:translate-y-px transition-colors"
                 >
                   Try Again
                 </button>
@@ -175,7 +175,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-xs uppercase tracking-[0.1em] text-muted mb-2"
+                      className="block font-mono text-xs uppercase tracking-[0.06em] text-muted mb-2"
                     >
                       Name
                     </label>
@@ -188,14 +188,14 @@ export default function Contact() {
                       autoComplete="name"
                       disabled={status === 'loading'}
                       placeholder="Your name"
-                      className="w-full bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none transition-colors disabled:opacity-50"
+                      className="w-full min-h-[44px] bg-canvas border border-control-border px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder focus:border-ink transition-colors disabled:opacity-50"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-xs uppercase tracking-[0.1em] text-muted mb-2"
+                      className="block font-mono text-xs uppercase tracking-[0.06em] text-muted mb-2"
                     >
                       Email
                     </label>
@@ -208,7 +208,7 @@ export default function Contact() {
                       autoComplete="email"
                       disabled={status === 'loading'}
                       placeholder="you@company.com"
-                      className="w-full bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none transition-colors disabled:opacity-50"
+                      className="w-full min-h-[44px] bg-canvas border border-control-border px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder focus:border-ink transition-colors disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block font-mono text-xs uppercase tracking-[0.1em] text-muted mb-2"
+                    className="block font-mono text-xs uppercase tracking-[0.06em] text-muted mb-2"
                   >
                     Subject <span className="normal-case tracking-normal">(optional)</span>
                   </label>
@@ -227,15 +227,15 @@ export default function Contact() {
                     onChange={handleChange('subject')}
                     autoComplete="off"
                     disabled={status === 'loading'}
-                    placeholder="Role, collaboration, or research inquiry"
-                    className="w-full bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none transition-colors disabled:opacity-50"
+                    placeholder="Role, research collaboration, or project inquiry"
+                    className="w-full min-h-[44px] bg-canvas border border-control-border px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder focus:border-ink transition-colors disabled:opacity-50"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-xs uppercase tracking-[0.1em] text-muted mb-2"
+                    className="block font-mono text-xs uppercase tracking-[0.06em] text-muted mb-2"
                   >
                     Message
                   </label>
@@ -246,8 +246,8 @@ export default function Contact() {
                     required
                     rows={5}
                     disabled={status === 'loading'}
-                    placeholder="Tell me about the system, role, or problem you are working on."
-                    className="w-full bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:outline-none resize-y transition-colors disabled:opacity-50"
+                    placeholder="Share the role, research topic, or system you are working on."
+                    className="w-full bg-canvas border border-control-border px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder focus:border-ink resize-y transition-colors disabled:opacity-50"
                   />
                 </div>
 
@@ -255,12 +255,12 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="px-6 py-2.5 bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="min-h-[44px] px-6 bg-ink text-canvas text-sm font-medium hover:bg-accent active:bg-accent-hover active:translate-y-px transition-colors disabled:opacity-50"
                   >
                     {status === 'loading' ? 'Sending...' : 'Send Message'}
                   </button>
-                  <p className="font-mono text-[11px] text-muted">
-                    Typically replies within 24–48 hours.
+                  <p className="font-mono text-xs text-muted">
+                    Replies typically within 24 to 48 hours.
                   </p>
                 </div>
               </form>

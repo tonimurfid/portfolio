@@ -12,6 +12,11 @@ const SOCIALS = [
     path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
   },
   {
+    label: 'ORCID',
+    href: PROFILE.orcid,
+    path: 'M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z',
+  },
+  {
     label: 'Email',
     href: `mailto:${PROFILE.email}`,
     path: 'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z',
@@ -20,7 +25,7 @@ const SOCIALS = [
 
 export default function SocialIcons({ className = '' }) {
   return (
-    <div className={`flex flex-wrap items-center gap-4 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-5 gap-y-1 ${className}`}>
       {SOCIALS.map(({ label, href, path }) => {
         const external = !href.startsWith('mailto:')
         return (
@@ -29,7 +34,7 @@ export default function SocialIcons({ className = '' }) {
             href={href}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-center gap-2 text-sm text-ink hover:text-accent transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm text-ink hover:text-accent transition-colors"
           >
             <svg
               width="16"
@@ -40,7 +45,7 @@ export default function SocialIcons({ className = '' }) {
             >
               <path d={path} />
             </svg>
-            <span className="font-mono text-xs underline underline-offset-4 decoration-rule-strong hover:decoration-accent">
+            <span className="font-mono text-xs underline underline-offset-4 decoration-control-border hover:decoration-accent">
               {label}
             </span>
           </a>
