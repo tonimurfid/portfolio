@@ -94,7 +94,7 @@ export const SELECTED_WORK = [
     links: [
       {
         label: 'Live Project',
-        href: 'https://bit.ly/krowten',
+        href: 'https://krowten-drab.vercel.app',
       },
       {
         label: 'GitHub Repository',
