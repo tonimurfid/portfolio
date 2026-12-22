@@ -27,8 +27,8 @@ export const HERO_HIGHLIGHTS = [
     href: '#research',
   },
   {
-    value: '3x Finalist',
-    label: 'GEMASTIK Data Mining XVII, XVIII, and XIX (KEMENDIKTI)',
+    value: '1st Place',
+    label: 'Hackathon elevAIte Indonesia Brawijaya Hub (Microsoft IDN & Biji-biji Initiative)',
     href: '#awards',
   },
 ]
@@ -273,13 +273,14 @@ export const CERTIFICATION = {
   credentialUrl: 'https://drive.google.com/file/d/1VemOJFAB0nfFEZqtd1YzNkRwx34rH76G/view?usp=drive_link',
 }
 
+// Ordered by result. The first entry is shown large.
 export const COMPETITIONS = [
   {
-    date: '2024 - 2026',
-    award: '3x National Finalist',
-    event: 'Data Mining: GEMASTIK XVII, XVIII, XIX',
-    scope: 'Cross-domain YOLOv8, health consultation ASR, facial gesture recognition',
-    organizer: 'KEMENDIKTI',
+    date: 'Jun 2025',
+    award: '1st Place',
+    event: 'Hackathon elevAIte Indonesia Brawijaya Hub',
+    scope: 'AI/ML Engineer, food spoilage prediction system (Kulkita)',
+    organizer: 'Microsoft IDN & Biji-biji Initiative',
   },
   {
     date: 'Oct 2025',
@@ -296,11 +297,11 @@ export const COMPETITIONS = [
     organizer: 'Yayasan BUMN & Microsoft IDN',
   },
   {
-    date: 'Jun 2025',
-    award: '1st Place',
-    event: 'Hackathon elevAIte Indonesia Brawijaya Hub',
-    scope: 'AI/ML Engineer, food spoilage prediction system (Kulkita)',
-    organizer: 'Microsoft IDN & Biji-biji Initiative',
+    date: '2024 - 2026',
+    award: '3x National Finalist',
+    event: 'Data Mining: GEMASTIK XVII, XVIII, XIX',
+    scope: 'Cross-domain YOLOv8, health consultation ASR, facial gesture recognition',
+    organizer: 'KEMENDIKTI',
   },
   {
     date: 'Jun 2025',

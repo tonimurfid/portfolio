@@ -13,7 +13,7 @@ The previous version was clean but flat: a 960px column, six sections sharing on
 - **Selected Work:** Sticky title and domain filter beside the project list. The lead project has its own panel; the rest are open rows.
 - **Experience:** A timeline drawn to scale shows which roles overlapped and links to each entry. Dates are parsed from `EXPERIENCES`, so it cannot drift from the text.
 - **Research:** One dark band, like a radiograph viewing room, marks the shift from industry to academic evidence. It holds the only chart: balanced accuracy drops by institution, from `DOMAIN_SHIFT`.
-- **Education, Competitions, Stack:** GPA and the three GEMASTIK finals lead at display size. Skills are scannable lists instead of comma runs.
+- **Education, Competitions, Stack:** GPA and the 1st place win lead at display size; other awards follow by result. Skills are scannable lists instead of comma runs.
 - **Contact:** Inline validation messages, focus moves to the first invalid field, and a failed send keeps the message.
 
 ## Decision Log
