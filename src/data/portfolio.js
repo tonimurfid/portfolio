@@ -10,32 +10,13 @@ export const PROFILE = {
   cvUrl: '/cv.pdf',
   researchCvUrl: '/cv-research.pdf',
   photoUrl: '/profile.jpeg',
+  cutoutUrl: '/portrait-cutout.webp',
   photoCaption: 'Universitas Brawijaya, Informatics Engineering (GPA 3.97 / 4.00)',
   headline:
     'I build LLM pipelines that run in production, and test whether medical imaging models hold up across institutions.',
   summary:
     'Research Assistant at Universitas Brawijaya, working on agentic LLM and RAG systems, dental and medical imaging, and multimodal VLM evaluation.',
 }
-
-export const HERO_HIGHLIGHTS = [
-  {
-    value: '1 wk -> 5 min',
-    label: 'To draft 100+ page specification documents at PT. DOT Indonesia, with 25% lower LLM API cost',
-    href: '#work',
-  },
-  {
-    value: 'IEEE accepted',
-    label: 'First author at ITIS 2026, with 2 more papers submitted (EJGD and IAPO)',
-    href: '#research',
-  },
-  {
-    value: '1st Place',
-    label: 'Hackathon elevAIte Indonesia Brawijaya Hub (Microsoft IDN & Biji-biji Initiative)',
-    href: '#awards',
-  },
-]
-
-export const WORK_CATEGORIES = ['All', 'LLM & Agents', 'Medical & VLM', 'Production ML']
 
 export const SELECTED_WORK = [
   {
@@ -45,6 +26,8 @@ export const SELECTED_WORK = [
     organization: 'PT. DOT Indonesia',
     year: '2026',
     metric: '1 wk -> 5 min',
+    before: '1 week',
+    after: '5 min',
     metricNote: '-25% LLM API cost',
     description:
       'Built an agentic LLM workflow that automates 100+ page Functional Specification Documents across 16 modules and 3 production knowledge bases. Engineered context filtering, prompt optimization, and hash-based module caching for deterministic incremental regeneration.',
@@ -59,6 +42,7 @@ export const SELECTED_WORK = [
     organization: 'Applied Multimodal Research',
     year: '2026',
     metric: '245 overlapping IDs found',
+    overlapCount: 245,
     metricNote: 'QLoRA on MedGemma-1.5-4B-IT',
     description:
       'Audited the published COde dental VLM benchmark (8,175 train / 600 test visits), uncovering 245 overlapping patient IDs across official splits and bilingual (EN/ZH) multi-label vs. singleton target mismatches. Built a patient-disjoint QLoRA fine-tuning pipeline with bilingual 6-class mapping and multi-image preflight checks while keeping the 600 official test visits quarantined.',
@@ -87,6 +71,7 @@ export const SELECTED_WORK = [
   },
   {
     id: 'krowten',
+    screenshot: '/krowten.webp',
     category: 'LLM & Agents',
     title: 'Krowten: Two-Stage Academic RAG & Reranking System',
     organization: 'FILKOM Universitas Brawijaya',
@@ -110,6 +95,7 @@ export const SELECTED_WORK = [
   },
   {
     id: 'noventis',
+    screenshot: '/noventis.webp',
     category: 'Production ML',
     title: 'Noventis: Automated Data Analysis Pipeline',
     organization: 'PM AI, Technical Specification',

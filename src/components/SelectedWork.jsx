@@ -1,177 +1,147 @@
-import { useRef, useState } from 'react'
-import { SELECTED_WORK, WORK_CATEGORIES } from '../data/portfolio'
-import { typeset } from '../lib/format'
+import { SELECTED_WORK } from '../data/portfolio'
 import ExternalLink from './ExternalLink'
 
-const LEAD_ID = 'dot-fsd'
-const MINOR_IDS = ['krowten', 'noventis']
+const project = Object.fromEntries(SELECTED_WORK.map((item) => [item.id, item]))
 
-const inCategory = (category) =>
-  category === 'All'
-    ? SELECTED_WORK
-    : SELECTED_WORK.filter((project) => project.category === category)
-
-function ProjectMeta({ project }) {
+function ProjectCopy({ item, className = '' }) {
   return (
-    <p className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted">
-      <span>
-        <span className="font-mono">{project.year}</span>, {project.organization}
-      </span>
-      {project.status && <span>{project.status}</span>}
-    </p>
+    <div className={className}>
+      <p className="text-base lg:text-lg leading-relaxed">{item.description}</p>
+      <p className="mt-4 text-sm font-semibold">{item.stack.join(', ')}</p>
+      {item.links.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-x-6">
+          {item.links.map((link) => (
+            <ExternalLink key={link.href} href={link.href}>
+              {link.label}
+            </ExternalLink>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
-function LeadProject({ project }) {
+function ProjectHeader({ item, className = '' }) {
   return (
-    <article className="bg-surface border-t-2 border-ink p-5 sm:p-8 lg:p-10">
-      <ProjectMeta project={project} />
-      <h3 className="mt-8 lg:mt-14 max-w-[12em] font-display font-bold text-[clamp(2.25rem,6vw,4.25rem)] leading-none tracking-[-0.03em] text-ink">
-        {project.title}
-      </h3>
+    <div className={className}>
+      <h3 className="heading text-4xl sm:text-5xl xl:text-6xl">{item.title}</h3>
+      <p className="mt-4 text-base">
+        {item.organization}, {item.year}
+        {item.status && `. ${item.status}.`}
+      </p>
+    </div>
+  )
+}
 
-      <div className="mt-8 lg:mt-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8">
-        <div className="md:col-span-4">
-          <p className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-accent">
-            {typeset(project.metric)}
+function DotChapter({ item }) {
+  return (
+    <article className="bg-sun">
+      <div className="shell py-14 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <p className="display text-[27vw] lg:text-[23vw]">{item.after}</p>
+          <p className="heading text-3xl lg:text-5xl lg:pb-[2vw]">
+            down from
+            <br />
+            {item.before}
+            <span className="mt-3 block text-base font-semibold tracking-normal lg:text-lg">
+              {item.metricNote}
+            </span>
           </p>
-          <p className="mt-1 text-base text-ink">{project.metricNote}</p>
         </div>
-        <div className="md:col-span-8">
-          <p className="text-base leading-relaxed text-muted">{project.description}</p>
-          <p className="mt-4 text-sm text-ink">{project.stack.join(', ')}</p>
+        <div className="mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <ProjectHeader item={item} className="lg:col-span-7" />
+          <ProjectCopy item={item} className="lg:col-span-5" />
         </div>
       </div>
     </article>
   )
 }
 
-function Project({ project }) {
+function OverlapChapter({ item }) {
   return (
-    <article className="border-t border-control-border pt-5 pb-4 lg:pb-6">
-      <ProjectMeta project={project} />
-      <h3 className="mt-4 max-w-[42rem] font-display text-2xl sm:text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink">
-        {project.title}
-      </h3>
-
-      <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8">
-        <div className="md:col-span-8">
-          <p className="text-base leading-relaxed text-muted">{project.description}</p>
-          <p className="mt-4 text-sm text-ink">{project.stack.join(', ')}</p>
-        </div>
-        <div className="md:col-span-4">
-          <p className="font-display text-xl font-semibold leading-tight tracking-[-0.015em] text-accent">
-            {typeset(project.metric)}
-          </p>
-          <p className="mt-1 text-sm text-muted">{project.metricNote}</p>
-          {project.links.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-x-6 md:flex-col md:items-start">
-              {project.links.map((link) => (
-                <ExternalLink key={link.href} href={link.href}>
-                  {link.label}
-                </ExternalLink>
-              ))}
-            </div>
-          )}
+    <article className="bg-night text-canvas">
+      <div className="shell py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <figure className="lg:col-span-6">
+          <div
+            className="grid grid-cols-[repeat(21,minmax(0,1fr))] lg:grid-cols-[repeat(16,minmax(0,1fr))] gap-[0.45vw]"
+            aria-hidden="true"
+          >
+            {Array.from({ length: item.overlapCount }, (_, index) => (
+              <span key={index} className="aspect-square rounded-full bg-sun" />
+            ))}
+          </div>
+          <figcaption className="mt-5 text-base text-ash max-w-md">
+            {item.overlapCount} patient IDs overlap across the official splits. One dot each.
+          </figcaption>
+        </figure>
+        <div className="lg:col-span-6 flex flex-col justify-between gap-10">
+          <ProjectHeader item={item} />
+          <ProjectCopy item={item} />
         </div>
       </div>
     </article>
   )
 }
 
-function MinorProject({ project }) {
+function PilotChapter({ item }) {
   return (
-    <article className="border-t border-control-border pt-5">
-      <ProjectMeta project={project} />
-      <h3 className="mt-3 font-display text-xl font-semibold leading-tight tracking-[-0.02em] text-ink">
-        {project.title}
-      </h3>
-      <p className="mt-3 text-base leading-relaxed text-muted">{project.description}</p>
-      <p className="mt-3 text-sm text-ink">{project.stack.join(', ')}</p>
-      <div className="mt-1 flex flex-wrap gap-x-6">
-        {project.links.map((link) => (
-          <ExternalLink key={link.href} href={link.href}>
-            {link.label}
-          </ExternalLink>
-        ))}
+    <article className="bg-leaf">
+      <div className="shell py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-10">
+          <ProjectHeader item={item} />
+          <ProjectCopy item={item} className="max-w-2xl" />
+        </div>
+        <p className="lg:col-span-5 lg:text-right self-end">
+          <span className="display block text-[44vw] lg:text-[25vw]">3.1</span>
+          <span className="mt-4 block text-base font-semibold">
+            Mean absolute error of the deployed model
+          </span>
+        </p>
       </div>
+    </article>
+  )
+}
+
+function ScreenshotProject({ item }) {
+  const [live] = item.links
+  return (
+    <article>
+      <a
+        href={live.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block border-2 border-night overflow-hidden"
+      >
+        <img
+          src={item.screenshot}
+          alt={`Home screen of ${item.title.split(':')[0]}`}
+          width="1440"
+          height="900"
+          loading="lazy"
+          className="w-full transition-transform duration-500 hover:scale-[1.02]"
+        />
+        <span className="sr-only"> (opens in new tab)</span>
+      </a>
+      <h3 className="mt-6 heading text-3xl xl:text-4xl">{item.title}</h3>
+      <p className="mt-3 text-base">
+        {item.organization}, {item.year}
+      </p>
+      <ProjectCopy item={item} className="mt-5" />
     </article>
   )
 }
 
 export default function SelectedWork() {
-  const [selected, setSelected] = useState('All')
-  const listRef = useRef(null)
-  const projects = inCategory(selected)
-  const major = projects.filter((project) => !MINOR_IDS.includes(project.id))
-  const minor = projects.filter((project) => MINOR_IDS.includes(project.id))
-
-  const handleSelect = (category) => {
-    setSelected(category)
-    // A shorter list can leave the reader past its end, so return to its start.
-    requestAnimationFrame(() => {
-      if (listRef.current?.getBoundingClientRect().top < 0) {
-        listRef.current.scrollIntoView({ block: 'start' })
-      }
-    })
-  }
-
   return (
-    <section id="work" className="py-20 lg:py-28">
-      <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-        <div className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 lg:self-start">
-          <h2 className="section-title text-ink">Selected Work</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted max-w-md">
-            Production systems and research benchmarks shipped across industry and lab work.
-          </p>
-
-          <div
-            role="group"
-            aria-label="Filter projects by domain"
-            className="mt-6 lg:mt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-x-4 lg:border-b border-rule"
-          >
-            {WORK_CATEGORIES.map((category) => {
-              const active = selected === category
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => handleSelect(category)}
-                  className={`min-h-[48px] flex items-center justify-between gap-2 text-left text-sm border-t transition-colors ${
-                    active
-                      ? 'border-ink text-ink font-semibold shadow-[inset_0_2px_0_var(--color-ink)]'
-                      : 'border-rule text-muted hover:text-ink hover:border-control-border'
-                  }`}
-                >
-                  {category}
-                  <span className="font-mono text-xs font-normal" aria-hidden="true">
-                    {inCategory(category).length}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          <p className="sr-only" role="status">
-            Showing {projects.length} of {SELECTED_WORK.length} projects
-          </p>
-        </div>
-
-        <div ref={listRef} className="lg:col-span-8 xl:col-span-9 space-y-10 scroll-mt-4">
-          {major.map((project) =>
-            project.id === LEAD_ID ? (
-              <LeadProject key={project.id} project={project} />
-            ) : (
-              <Project key={project.id} project={project} />
-            ),
-          )}
-          {minor.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
-              {minor.map((project) => (
-                <MinorProject key={project.id} project={project} />
-              ))}
-            </div>
-          )}
+    <section id="work" aria-label="Selected work">
+      <h2 className="sr-only">Selected work</h2>
+      <DotChapter item={project['dot-fsd']} />
+      <OverlapChapter item={project['code-medgemma']} />
+      <PilotChapter item={project.kulkita} />
+      <div className="bg-canvas">
+        <div className="shell py-14 lg:py-20 grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-16">
+          <ScreenshotProject item={project.krowten} />
+          <ScreenshotProject item={project.noventis} />
         </div>
       </div>
     </section>

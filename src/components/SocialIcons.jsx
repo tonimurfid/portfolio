@@ -34,7 +34,7 @@ export default function SocialIcons({ className = '' }) {
             href={href}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
-            className="min-h-[44px] inline-flex items-center gap-2 text-sm text-ink hover:text-accent transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm hover:underline"
           >
             <svg
               width="16"
@@ -45,7 +45,7 @@ export default function SocialIcons({ className = '' }) {
             >
               <path d={path} />
             </svg>
-            <span className="font-medium underline underline-offset-4">
+            <span className="font-medium underline underline-offset-4 decoration-2">
               {label}
             </span>
             {external && <span className="sr-only"> (opens in new tab)</span>}

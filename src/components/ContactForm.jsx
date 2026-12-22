@@ -19,9 +19,9 @@ function Field({ name, label, as: Control = 'input', error, optional = false, ..
   const id = `contact-${name}`
   return (
     <div>
-      <label htmlFor={id} className="block mb-2 text-sm font-semibold text-ink">
+      <label htmlFor={id} className="block mb-2 text-sm font-bold">
         {label}
-        {optional && <span className="font-normal text-muted"> (optional)</span>}
+        {optional && <span className="font-normal"> (optional)</span>}
       </label>
       <Control
         id={id}
@@ -29,13 +29,13 @@ function Field({ name, label, as: Control = 'input', error, optional = false, ..
         required={!optional}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`w-full min-h-[48px] bg-canvas border px-3.5 py-3 text-base text-ink placeholder:text-placeholder focus:border-ink transition-colors ${
-          error ? 'border-status-err' : 'border-control-border'
+        className={`w-full min-h-[48px] bg-canvas border-2 px-4 py-3 text-base text-night placeholder:text-muted ${
+          error ? 'border-error' : 'border-night'
         }`}
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-status-err">
+        <p id={`${id}-error`} className="mt-2 px-3 py-2 bg-canvas text-sm font-semibold text-error">
           {error}
         </p>
       )}
@@ -45,10 +45,10 @@ function Field({ name, label, as: Control = 'input', error, optional = false, ..
 
 function Notice({ title, tone, role = 'status', action, onAction, children }) {
   return (
-    <div className="border border-control-border bg-canvas p-6 sm:p-8" role={role}>
-      <p className={`font-display text-2xl font-semibold tracking-[-0.02em] ${tone}`}>{title}</p>
+    <div className="border-2 border-night bg-canvas p-6 sm:p-8" role={role}>
+      <p className={`heading text-3xl ${tone}`}>{title}</p>
       <p className="mt-2 text-base leading-relaxed text-muted">{children}</p>
-      <button type="button" onClick={onAction} className="btn mt-5">
+      <button type="button" onClick={onAction} className="btn mt-5 hover:bg-night hover:border-night hover:text-canvas">
         {action}
       </button>
     </div>
@@ -122,7 +122,7 @@ export default function ContactForm() {
     return (
       <Notice
         title="Message received"
-        tone="text-status-ok"
+        tone="text-night"
         action="Send another message"
         onAction={reset}
       >
@@ -135,7 +135,7 @@ export default function ContactForm() {
     return (
       <Notice
         title="Draft opened in your mail client"
-        tone="text-accent"
+        tone="text-night"
         action="Back to the form"
         onAction={() => setStatus('idle')}
       >
@@ -149,13 +149,13 @@ export default function ContactForm() {
     return (
       <Notice
         title="Delivery failed"
-        tone="text-status-err"
+        tone="text-error"
         role="alert"
         action="Back to your message"
         onAction={() => setStatus('idle')}
       >
         The form could not be sent. Your message is still here, so you can try again or email{' '}
-        <a href={`mailto:${PROFILE.email}`} className="text-ink underline underline-offset-4">
+        <a href={`mailto:${PROFILE.email}`} className="text-night underline underline-offset-4">
           {PROFILE.email}
         </a>{' '}
         directly.
@@ -190,10 +190,10 @@ export default function ContactForm() {
         placeholder="Share the role, research topic, or system you are working on."
       />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="submit" disabled={loading} className="btn btn-solid">
+        <button type="submit" disabled={loading} className="btn bg-night border-night text-canvas hover:bg-canvas hover:text-night">
           {loading ? 'Sending...' : 'Send message'}
         </button>
-        <p className="text-sm text-muted">Replies typically within 24 to 48 hours.</p>
+        <p className="text-sm">Replies typically within 24 to 48 hours.</p>
       </div>
     </form>
   )

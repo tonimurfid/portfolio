@@ -11,16 +11,8 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const [active, setActive] = useState('')
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const updateActive = () => {
@@ -69,9 +61,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-canvas transition-colors duration-200 ${
-        scrolled ? 'border-b border-rule' : 'border-b border-transparent'
-      }`}
+      className="sticky top-0 z-50 bg-night text-canvas"
     >
       <nav
         aria-label="Primary navigation"
@@ -79,9 +69,9 @@ export default function Navbar() {
       >
         <a
           href="#top"
-          className="min-h-[44px] inline-flex items-center text-ink hover:text-accent transition-colors shrink-0"
+          className="min-h-[44px] inline-flex items-center hover:text-sun shrink-0"
         >
-          <span className="font-display font-semibold text-lg sm:text-xl tracking-[-0.02em] leading-none whitespace-nowrap">
+          <span className="font-bold text-lg tracking-[-0.02em] leading-none whitespace-nowrap">
             {PROFILE.name}
           </span>
         </a>
@@ -96,8 +86,8 @@ export default function Navbar() {
                 aria-current={isActive ? 'location' : undefined}
                 className={`min-h-[44px] inline-flex items-center text-sm whitespace-nowrap transition-colors px-1 ${
                   isActive
-                    ? 'text-ink font-semibold underline underline-offset-8 decoration-accent decoration-2'
-                    : 'text-muted hover:text-ink'
+                    ? 'font-semibold underline underline-offset-8 decoration-sun decoration-3'
+                    : 'text-ash hover:text-canvas'
                 }`}
               >
                 {label}
@@ -109,16 +99,16 @@ export default function Navbar() {
             href={PROFILE.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn ml-1 shrink-0"
+            className="btn min-h-[44px] ml-1 shrink-0 text-sm hover:bg-canvas hover:text-night"
           >
-            CV PDF
+            General CV
           </a>
         </div>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="md:hidden min-h-[44px] px-3 -mr-2 border border-control-border text-ink hover:border-ink active:bg-surface inline-flex items-center gap-2 transition-colors"
+          className="md:hidden min-h-[44px] px-3 -mr-2 inline-flex items-center gap-2 transition-colors"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
@@ -148,15 +138,15 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas border-y border-ink px-5 sm:px-8 pt-2 pb-5 flex flex-col"
+          className="md:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-night border-b border-control px-5 sm:px-8 pt-2 pb-5 flex flex-col"
         >
           {NAV_ITEMS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={() => setMenuOpen(false)}
-              className={`min-h-[52px] flex items-center font-display text-xl tracking-[-0.02em] border-b border-rule ${
-                active === id ? 'text-accent font-semibold' : 'text-ink'
+              className={`min-h-[52px] flex items-center text-2xl font-bold tracking-[-0.02em] border-b border-control ${
+                active === id ? 'text-sun' : 'text-canvas'
               }`}
             >
               {label}
@@ -168,7 +158,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="btn"
+              className="btn hover:bg-canvas hover:text-night"
             >
               General CV
             </a>
@@ -177,7 +167,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="btn"
+              className="btn hover:bg-canvas hover:text-night"
             >
               Research CV
             </a>

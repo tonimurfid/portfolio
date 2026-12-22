@@ -1,27 +1,28 @@
 # Design Direction: `portfolio-tonimurfid.vercel.app`
 
 ## Design Read and Dials
-- **Read:** Portfolio of an AI/ML engineer and medical imaging researcher, for technical recruiters and academic PIs. Swiss-technical, with the evidence itself as the visual material.
-- **Dial:** `ENERGY 3 / RHYTHM 4 / MOTION 1`
-- **Thesis:** Real measurements carry the page. No illustration, texture, or effect stands in for them.
+- **Read:** Portfolio of an AI/ML engineer and medical imaging researcher, for technical recruiters and academic PIs.
+- **Dial:** `ENERGY 5 / RHYTHM 5 / MOTION 2`
+- **Thesis:** The portrait sets the identity and the measurements are the artwork. Every hue comes from the photo.
 
-## What Changed in Wave 3 and Why
-The previous version was clean but flat: a 960px column, six sections sharing one label-left, text-right row, and the strongest results set in 12px mono.
+## Why Wave 4
+Wave 3 was tidy but anonymous: black text on white, thin rules, one teal accent, and no images. It could have belonged to anyone.
 
-- **Grid:** 1280px shell on 12 columns. Each section has its own composition, chosen for its content.
-- **Hero:** The full name sets the width of the page. The photo uses its native landscape framing. One sentence states the value, and `View work` is the primary action. Each headline result links to the section that supports it.
-- **Selected Work:** Sticky title and domain filter beside the project list. The lead project has its own panel; major projects are open rows; Krowten and Noventis sit last in a compact pair.
-- **Experience:** A timeline drawn to scale shows which roles overlapped and links to each entry. Dates are parsed from `EXPERIENCES`, so it cannot drift from the text. Older roles show one point, with the rest behind a disclosure.
-- **Research:** One dark band, like a radiograph viewing room, marks the shift from industry to academic evidence. It holds the only chart: balanced accuracy drops by institution, from `DOMAIN_SHIFT`.
-- **Education, Competitions, Stack:** GPA and the 1st place win lead at display size; other awards follow by result. Skills are scannable lists instead of comma runs.
-- **Contact:** Inline validation messages, focus moves to the first invalid field, and a failed send keeps the message.
+## References Mixed (DesignCode skills)
+- `documentary-brutalist-agency`: oversized name layered with photography.
+- `editorial-portfolio-chapters`: one full-bleed colour field per project.
+- `reveal-hover-effect`: a pointer lens that exposes a second, aligned image.
+
+Pacing and technique only. No layout, copy, or asset is reused.
 
 ## Decision Log
-- **Palette:** White (`#FFFFFF`), slate band (`#F1F5F9`), ink (`#0F172A`), muted (`#475569`), control border (`#64748B`), clinical teal (`#0F766E`). On ink: muted (`#CBD5E1`), border (`#94A3B8`), teal (`#7CC4BB`). `#E2E8F0` and `#334155` are decorative rules only.
-- **Accent:** Teal marks results, status, and interaction. Nothing else.
-- **Typography:** `Bricolage Grotesque` for display and key results, `IBM Plex Sans` for text and controls, `IBM Plex Mono` for dates, counts, and chart values only.
-- **Tracking:** Display sizes stop at -0.03em. Tighter values make the "rfid" and "afii" in the name collide.
-- **Rules:** 2px ink opens a primary group, 1px control border separates peers.
-- **No eyebrows, section numbers, middle dots, or decorative arrows.** Data keeps ASCII `->` and `+/-`; `typeset()` renders them as "to" and "±".
-- **Surfaces:** Flat and square. No shadows for depth, no blur, no gradients.
-- **Motion:** Hover, focus, and press states, plus chart bars that draw along their axis on scroll (CSS only, off under reduced motion, static where unsupported).
+- **Palette:** Night (`#16110E`), sunlight (`#F2914A`), batik blue (`#AEBCE6`), tree green (`#B5C99A`), white. Hues start from samples of the portrait and are raised in saturation. The hero uses batik blue because the warm skin tones stand out against it. Night text on every colour field is at least 7.9:1.
+- **Typography:** `Archivo` for everything. Contrast comes from scale and weight, not from pairing fonts.
+- **Hero:** The name sits between the colour field and the cut-out portrait. The background was removed by a segmentation model; the face is not generated or retouched. The top line fits beside the head so no letter is hidden, and the last name turns white where it crosses the shirt. The lens and the button show the original photo.
+- **Work:** Each chapter shows its real result: the drafting time, one dot for each of the 245 overlapping IDs, the error value, or a screenshot of the live product. The domain filter is gone, since five projects do not need one.
+- **Experience:** One disclosure row per role with its bar on a shared time scale. Full detail stays available.
+- **Research:** Bars show what accuracy remains and what was lost, starting at chance level.
+- **Competitions:** Type size follows the placing.
+- **Copy rules:** No eyebrows, section numbers, middle dots, or decorative arrows. `typeset()` renders `->` and `+/-` as "to" and "±".
+- **Surfaces:** Flat and square. No shadows, blur, gradients, or glass.
+- **Motion:** Lens easing, bars that draw on scroll, and hover states. All off or instant under reduced motion.

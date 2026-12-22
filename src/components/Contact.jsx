@@ -17,11 +17,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-surface">
-      <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section id="contact" className="bg-sun">
+      <div className="shell py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-6">
-          <h2 className="section-title text-ink">Get in touch</h2>
-          <p className="mt-5 max-w-md text-base lg:text-lg leading-relaxed text-muted">
+          <h2 className="display text-[15vw] lg:text-[7.5vw]">Get in touch</h2>
+          <p className="mt-5 max-w-md text-base lg:text-lg leading-relaxed">
             Open to AI/ML Engineering roles, research internships (medical imaging, VLMs, domain
             generalization), and applied LLM or Computer Vision collaborations.
           </p>
@@ -29,11 +29,11 @@ export default function Contact() {
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="min-h-[44px] inline-flex items-center font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink hover:text-accent transition-colors"
+              className="heading min-h-[44px] inline-flex items-center text-2xl sm:text-3xl hover:underline underline-offset-8 decoration-4"
             >
               {PROFILE.email}
             </a>
-            <button type="button" onClick={handleCopyEmail} className="btn min-w-[6.5rem]">
+            <button type="button" onClick={handleCopyEmail} className="btn min-w-[8.5rem] hover:bg-night hover:border-night hover:text-canvas">
               {copied ? 'Copied' : 'Copy email'}
             </button>
             <span className="sr-only" role="status">

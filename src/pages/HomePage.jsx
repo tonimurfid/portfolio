@@ -1,9 +1,9 @@
 import Hero from '../components/Hero'
 import SelectedWork from '../components/SelectedWork'
 import Experience from '../components/Experience'
-import ResearchAndCredentials from '../components/ResearchAndCredentials'
+import Research from '../components/Research'
 import Competitions from '../components/Competitions'
-import Skills from '../components/Skills'
+import Background from '../components/Background'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 
@@ -14,9 +14,9 @@ export default function HomePage() {
         <Hero />
         <SelectedWork />
         <Experience />
-        <ResearchAndCredentials />
+        <Research />
         <Competitions />
-        <Skills />
+        <Background />
         <Contact />
       </main>
       <Footer />
