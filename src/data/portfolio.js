@@ -11,19 +11,21 @@ export const PROFILE = {
   researchCvUrl: '/cv-research.pdf',
   photoUrl: '/profile.jpeg',
   photoCaption: 'Universitas Brawijaya, Informatics Engineering (GPA 3.97 / 4.00)',
+  headline:
+    'I build LLM pipelines that run in production, and test whether medical imaging models hold up across institutions.',
   summary:
-    'AI/ML Engineer and Research Assistant at Universitas Brawijaya. I build production agentic LLM pipelines, RAG systems, medical and dental imaging models, and multimodal VLM evaluations.',
+    'Research Assistant at Universitas Brawijaya, working on agentic LLM and RAG systems, dental and medical imaging, and multimodal VLM evaluation.',
 }
 
 export const HERO_HIGHLIGHTS = [
   {
     value: '1 wk -> 5 min',
-    label: 'FSD automation at PT. DOT Indonesia (100+ pages, -25% LLM cost)',
+    label: 'To draft 100+ page specification documents at PT. DOT Indonesia, with 25% lower LLM API cost',
     href: '#work',
   },
   {
-    value: '3 papers',
-    label: '1 accepted at IEEE ITIS 2026, 2 submitted (EJGD and IAPO)',
+    value: 'IEEE accepted',
+    label: 'First author at ITIS 2026, with 2 more papers submitted (EJGD and IAPO)',
     href: '#research',
   },
   {
@@ -358,6 +360,6 @@ export const SKILL_GROUPS = [
   },
   {
     category: 'Environment & Tooling',
-    items: ['Linux (Ubuntu)', 'Git / GitHub', 'VS Code', 'Google Colab', 'Claude Code', 'Codex CLI'],
+    items: ['Linux (Ubuntu)', 'Git / GitHub', 'Claude Code', 'Codex CLI'],
   },
 ]

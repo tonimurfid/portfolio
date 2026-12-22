@@ -4,6 +4,7 @@ import { typeset } from '../lib/format'
 import ExternalLink from './ExternalLink'
 
 const LEAD_ID = 'dot-fsd'
+const MINOR_IDS = ['krowten', 'noventis']
 
 const inCategory = (category) =>
   category === 'All'
@@ -78,10 +79,32 @@ function Project({ project }) {
   )
 }
 
+function MinorProject({ project }) {
+  return (
+    <article className="border-t border-control-border pt-5">
+      <ProjectMeta project={project} />
+      <h3 className="mt-3 font-display text-xl font-semibold leading-tight tracking-[-0.02em] text-ink">
+        {project.title}
+      </h3>
+      <p className="mt-3 text-base leading-relaxed text-muted">{project.description}</p>
+      <p className="mt-3 text-sm text-ink">{project.stack.join(', ')}</p>
+      <div className="mt-1 flex flex-wrap gap-x-6">
+        {project.links.map((link) => (
+          <ExternalLink key={link.href} href={link.href}>
+            {link.label}
+          </ExternalLink>
+        ))}
+      </div>
+    </article>
+  )
+}
+
 export default function SelectedWork() {
   const [selected, setSelected] = useState('All')
   const listRef = useRef(null)
   const projects = inCategory(selected)
+  const major = projects.filter((project) => !MINOR_IDS.includes(project.id))
+  const minor = projects.filter((project) => MINOR_IDS.includes(project.id))
 
   const handleSelect = (category) => {
     setSelected(category)
@@ -135,12 +158,19 @@ export default function SelectedWork() {
         </div>
 
         <div ref={listRef} className="lg:col-span-8 xl:col-span-9 space-y-10 scroll-mt-4">
-          {projects.map((project) =>
+          {major.map((project) =>
             project.id === LEAD_ID ? (
               <LeadProject key={project.id} project={project} />
             ) : (
               <Project key={project.id} project={project} />
             ),
+          )}
+          {minor.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+              {minor.map((project) => (
+                <MinorProject key={project.id} project={project} />
+              ))}
+            </div>
           )}
         </div>
       </div>

@@ -15,13 +15,16 @@ export default function Hero() {
             </p>
             <p className="mt-1 text-base text-muted">{PROFILE.location}</p>
 
-            <p className="mt-5 text-base lg:text-lg leading-relaxed text-ink max-w-[34rem]">
+            <p className="mt-6 max-w-[34rem] text-xl lg:text-[1.375rem] font-medium leading-snug text-ink">
+              {PROFILE.headline}
+            </p>
+            <p className="mt-3 max-w-[34rem] text-base leading-relaxed text-muted">
               {PROFILE.summary}
             </p>
 
             <div className="mt-7 grid grid-cols-2 lg:flex lg:flex-wrap gap-3">
-              <a href="#contact" className="btn btn-solid col-span-2">
-                Get in touch
+              <a href="#work" className="btn btn-solid col-span-2">
+                View work
               </a>
               <a href={PROFILE.cvUrl} download className="btn">
                 General CV
@@ -35,6 +38,9 @@ export default function Hero() {
               <ExternalLink href={PROFILE.github}>GitHub</ExternalLink>
               <ExternalLink href={PROFILE.linkedin}>LinkedIn</ExternalLink>
               <ExternalLink href={PROFILE.orcid}>ORCID</ExternalLink>
+              <a href={`mailto:${PROFILE.email}`} className="text-link">
+                Email
+              </a>
             </div>
           </div>
 

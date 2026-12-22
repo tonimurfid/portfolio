@@ -71,7 +71,17 @@ export default function Experience() {
             <article key={role.id} id={role.id} className="border-t border-control-border pt-6">
               <RoleHeader role={role} />
               <div className="mt-5">
-                <Highlights items={role.highlights} />
+                <Highlights items={role.highlights.slice(0, 1)} />
+                <details className="group mt-1">
+                  <summary className="text-link text-ink list-none [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">More detail</span>
+                    <span className="hidden group-open:inline">Less detail</span>
+                    <span className="sr-only"> about {role.role}, {role.company}</span>
+                  </summary>
+                  <div className="mt-2">
+                    <Highlights items={role.highlights.slice(1)} />
+                  </div>
+                </details>
               </div>
             </article>
           ))}
