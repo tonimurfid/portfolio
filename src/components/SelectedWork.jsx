@@ -1,108 +1,147 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { SELECTED_WORK, WORK_CATEGORIES } from '../data/portfolio'
+import { typeset } from '../lib/format'
+import ExternalLink from './ExternalLink'
+
+const LEAD_ID = 'dot-fsd'
+
+const inCategory = (category) =>
+  category === 'All'
+    ? SELECTED_WORK
+    : SELECTED_WORK.filter((project) => project.category === category)
+
+function ProjectMeta({ project }) {
+  return (
+    <p className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted">
+      <span>
+        <span className="font-mono">{project.year}</span>, {project.organization}
+      </span>
+      {project.status && <span>{project.status}</span>}
+    </p>
+  )
+}
+
+function LeadProject({ project }) {
+  return (
+    <article className="bg-surface border-t-2 border-ink p-5 sm:p-8 lg:p-10">
+      <ProjectMeta project={project} />
+      <h3 className="mt-8 lg:mt-14 max-w-[12em] font-display font-bold text-[clamp(2.25rem,6vw,4.25rem)] leading-none tracking-[-0.03em] text-ink">
+        {project.title}
+      </h3>
+
+      <div className="mt-8 lg:mt-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8">
+        <div className="md:col-span-4">
+          <p className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-accent">
+            {typeset(project.metric)}
+          </p>
+          <p className="mt-1 text-base text-ink">{project.metricNote}</p>
+        </div>
+        <div className="md:col-span-8">
+          <p className="text-base leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-4 text-sm text-ink">{project.stack.join(', ')}</p>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Project({ project }) {
+  return (
+    <article className="border-t border-control-border pt-5 pb-4 lg:pb-6">
+      <ProjectMeta project={project} />
+      <h3 className="mt-4 max-w-[42rem] font-display text-2xl sm:text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink">
+        {project.title}
+      </h3>
+
+      <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8">
+        <div className="md:col-span-8">
+          <p className="text-base leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-4 text-sm text-ink">{project.stack.join(', ')}</p>
+        </div>
+        <div className="md:col-span-4">
+          <p className="font-display text-xl font-semibold leading-tight tracking-[-0.015em] text-accent">
+            {typeset(project.metric)}
+          </p>
+          <p className="mt-1 text-sm text-muted">{project.metricNote}</p>
+          {project.links.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-x-6 md:flex-col md:items-start">
+              {project.links.map((link) => (
+                <ExternalLink key={link.href} href={link.href}>
+                  {link.label}
+                </ExternalLink>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export default function SelectedWork() {
-  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [selected, setSelected] = useState('All')
+  const listRef = useRef(null)
+  const projects = inCategory(selected)
 
-  const visibleProjects =
-    selectedCategory === 'All'
-      ? SELECTED_WORK
-      : SELECTED_WORK.filter((project) => project.category === selectedCategory)
+  const handleSelect = (category) => {
+    setSelected(category)
+    // A shorter list can leave the reader past its end, so return to its start.
+    requestAnimationFrame(() => {
+      if (listRef.current?.getBoundingClientRect().top < 0) {
+        listRef.current.scrollIntoView({ block: 'start' })
+      }
+    })
+  }
 
   return (
-    <section id="work" className="py-16 sm:py-22">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-          <div>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-ink">
-              Selected Work
-            </h2>
-            <p className="mt-2 text-base text-muted">
-              Production systems and research benchmarks shipped across industry and lab work.
-            </p>
-          </div>
+    <section id="work" className="py-20 lg:py-28">
+      <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 lg:self-start">
+          <h2 className="section-title text-ink">Selected Work</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted max-w-md">
+            Production systems and research benchmarks shipped across industry and lab work.
+          </p>
 
           <div
             role="group"
             aria-label="Filter projects by domain"
-            className="flex flex-wrap items-center gap-2"
+            className="mt-6 lg:mt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-x-4 lg:border-b border-rule"
           >
             {WORK_CATEGORIES.map((category) => {
-              const active = selectedCategory === category
+              const active = selected === category
               return (
                 <button
                   key={category}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`min-h-[44px] px-3.5 text-xs font-mono font-medium border transition-colors active:translate-y-px ${
+                  onClick={() => handleSelect(category)}
+                  className={`min-h-[48px] flex items-center justify-between gap-2 text-left text-sm border-t transition-colors ${
                     active
-                      ? 'bg-ink text-canvas border-ink'
-                      : 'bg-canvas text-ink border-control-border hover:border-ink hover:bg-surface'
+                      ? 'border-ink text-ink font-semibold shadow-[inset_0_2px_0_var(--color-ink)]'
+                      : 'border-rule text-muted hover:text-ink hover:border-control-border'
                   }`}
                 >
                   {category}
+                  <span className="font-mono text-xs font-normal" aria-hidden="true">
+                    {inCategory(category).length}
+                  </span>
                 </button>
               )
             })}
           </div>
+          <p className="sr-only" role="status">
+            Showing {projects.length} of {SELECTED_WORK.length} projects
+          </p>
         </div>
 
-        <div className="border-b border-rule">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.id}
-              className="border-t border-rule py-8 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start transition-colors hover:bg-surface/60 -mx-3 px-3 sm:-mx-4 sm:px-4"
-            >
-              <div className="md:col-span-4">
-                <p className="tabular-nums-mono text-xs text-muted mb-1.5">
-                  {project.year}, {project.category}
-                </p>
-                <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-ink leading-snug">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-muted mt-1">{project.organization}</p>
-
-                <div className="mt-4 pt-3 border-t border-rule inline-block">
-                  <span className="tabular-nums-mono text-sm font-medium text-accent">
-                    {project.metric}
-                  </span>
-                  <span className="font-mono text-xs text-muted ml-2">
-                    {project.metricNote}
-                  </span>
-                </div>
-              </div>
-
-              <div className="md:col-span-6">
-                <p className="text-[15px] leading-[1.68] text-muted">
-                  {project.description}
-                </p>
-                <p className="mt-4 font-mono text-xs text-ink">
-                  {project.stack.join(', ')}
-                </p>
-              </div>
-
-              <div className="md:col-span-2 flex flex-row flex-wrap md:flex-col items-start md:items-end justify-between gap-2">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center font-mono text-xs font-medium text-ink hover:text-accent underline underline-offset-4 decoration-control-border hover:decoration-accent transition-colors"
-                  >
-                    {link.label}
-                    <span className="sr-only"> (opens in new tab)</span>
-                  </a>
-                ))}
-                {project.status && (
-                  <span className="py-2 font-mono text-xs text-muted md:text-right">
-                    {project.status}
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
+        <div ref={listRef} className="lg:col-span-8 xl:col-span-9 space-y-10 scroll-mt-4">
+          {projects.map((project) =>
+            project.id === LEAD_ID ? (
+              <LeadProject key={project.id} project={project} />
+            ) : (
+              <Project key={project.id} project={project} />
+            ),
+          )}
         </div>
       </div>
     </section>

@@ -19,14 +19,17 @@ export const HERO_HIGHLIGHTS = [
   {
     value: '1 wk -> 5 min',
     label: 'FSD automation at PT. DOT Indonesia (100+ pages, -25% LLM cost)',
+    href: '#work',
   },
   {
     value: '3 papers',
     label: '1 accepted at IEEE ITIS 2026, 2 submitted (EJGD and IAPO)',
+    href: '#research',
   },
   {
     value: '3x Finalist',
     label: 'GEMASTIK Data Mining XVII, XVIII, and XIX (KEMENDIKTI)',
+    href: '#awards',
   },
 ]
 
@@ -203,6 +206,18 @@ export const RESEARCH_INTERESTS = [
   'Multimodal Vision-Language Models (VLMs)',
   'Agentic LLM & RAG Systems',
 ]
+
+// Same figures as the FILKOM entry in EXPERIENCES, structured for the chart.
+export const DOMAIN_SHIFT = {
+  metric: 'Balanced Accuracy',
+  model: 'EfficientNet-B4',
+  seeds: 3,
+  radiographs: '1,573',
+  sites: [
+    { name: 'IIUM Malaysia', radiographs: '1,260', from: 83.24, to: 76.81 },
+    { name: 'FKG UB', radiographs: '313', from: 94.15, to: 60.5 },
+  ],
+}
 
 export const PUBLICATIONS = [
   {

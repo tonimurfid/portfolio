@@ -1,12 +1,27 @@
 # Design Direction: `fatoni.dev`
 
-## Design Read & Dials
-- **Read:** Personal AI/ML engineer and medical imaging researcher portfolio for technical recruiters and academic PIs, in a crisp Swiss-technical laboratory style.
-- **Dial:** `ENERGY 2 / RHYTHM 3 / MOTION 1`
+## Design Read and Dials
+- **Read:** Portfolio of an AI/ML engineer and medical imaging researcher, for technical recruiters and academic PIs. Swiss-technical, with the evidence itself as the visual material.
+- **Dial:** `ENERGY 3 / RHYTHM 4 / MOTION 1`
+- **Thesis:** Real measurements carry the page. No illustration, texture, or effect stands in for them.
 
-## Identity & One-Line Decision Log (R-31)
-- **Fixed Cool-White Technical Palette (R-21, R-29, R-25):** Pure white canvas (`#FFFFFF`) with cool slate bands (`#F1F5F9`), deep slate ink (`#0F172A`, 17.85:1), secondary slate (`#475569`, 7.58:1), interactive border (`#64748B`, 4.76:1), placeholder (`#526071`, 6.42:1), and Deep Clinical Teal (`#0F766E`, 5.47:1 on white, 5.00:1 on slate) reflecting medical imaging and engineering precision without cream or dark-neon clichés.
-- **Typography (R-06):** `Bricolage Grotesque` gives headlines unmistakable character without falling into `Instrument Serif` or `Inter` defaults; `IBM Plex Sans` carries dense technical copy cleanly; `IBM Plex Mono` is restricted to dates, numeric metrics, and tabular figures.
-- **No Eyebrows, No Numbered Sections, No Middle Dots (R-05, R-09):** Direct `<h2>` headings and natural comma/line-break structure replace repetitive `01 / EYEBROW` labels and `·` dot chains.
-- **Functional Interactivity (R-26, R-32):** Selected Work includes real domain filter tabs (`All`, `LLM & Agents`, `Medical & VLM`, `Production ML`) so industry recruiters and research PIs can slice projects immediately.
-- **Surface & Motion Restraint (R-10, R-12, R-13, R-19):** Flat opaque surfaces with 1px structural rules (`#E2E8F0`), zero shadows, zero blur, zero decorative arrows (`R-08`), and `MOTION 1` (purposeful hover/active/focus transitions only).
+## What Changed in Wave 3 and Why
+The previous version was clean but flat: a 960px column, six sections sharing one label-left, text-right row, and the strongest results set in 12px mono.
+
+- **Grid:** 1280px shell on 12 columns. Each section has its own composition, chosen for its content.
+- **Hero:** The full name sets the width of the page. The photo uses its native landscape framing. Each headline result links to the section that supports it.
+- **Selected Work:** Sticky title and domain filter beside the project list. The lead project has its own panel; the rest are open rows.
+- **Experience:** A timeline drawn to scale shows which roles overlapped and links to each entry. Dates are parsed from `EXPERIENCES`, so it cannot drift from the text.
+- **Research:** One dark band, like a radiograph viewing room, marks the shift from industry to academic evidence. It holds the only chart: balanced accuracy drops by institution, from `DOMAIN_SHIFT`.
+- **Education, Competitions, Stack:** GPA and the three GEMASTIK finals lead at display size. Skills are scannable lists instead of comma runs.
+- **Contact:** Inline validation messages, focus moves to the first invalid field, and a failed send keeps the message.
+
+## Decision Log
+- **Palette:** White (`#FFFFFF`), slate band (`#F1F5F9`), ink (`#0F172A`), muted (`#475569`), control border (`#64748B`), clinical teal (`#0F766E`). On ink: muted (`#CBD5E1`), border (`#94A3B8`), teal (`#7CC4BB`). `#E2E8F0` and `#334155` are decorative rules only.
+- **Accent:** Teal marks results, status, and interaction. Nothing else.
+- **Typography:** `Bricolage Grotesque` for display and key results, `IBM Plex Sans` for text and controls, `IBM Plex Mono` for dates, counts, and chart values only.
+- **Tracking:** Display sizes stop at -0.03em. Tighter values make the "rfid" and "afii" in the name collide.
+- **Rules:** 2px ink opens a primary group, 1px control border separates peers.
+- **No eyebrows, section numbers, middle dots, or decorative arrows.** Data keeps ASCII `->` and `+/-`; `typeset()` renders them as "to" and "±".
+- **Surfaces:** Flat and square. No shadows for depth, no blur, no gradients.
+- **Motion:** Hover, focus, and press states, plus chart bars that draw along their axis on scroll (CSS only, off under reduced motion, static where unsupported).

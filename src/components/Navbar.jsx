@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROFILE } from '../data/portfolio'
 
 const NAV_ITEMS = [
@@ -13,6 +13,7 @@ export default function Navbar() {
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -58,7 +59,9 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -72,7 +75,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4"
+        className="shell h-16 flex items-center justify-between gap-4"
       >
         <a
           href="#top"
@@ -90,7 +93,7 @@ export default function Navbar() {
               <a
                 key={id}
                 href={`#${id}`}
-                aria-current={isActive ? 'true' : undefined}
+                aria-current={isActive ? 'location' : undefined}
                 className={`min-h-[44px] inline-flex items-center text-sm whitespace-nowrap transition-colors px-1 ${
                   isActive
                     ? 'text-ink font-semibold underline underline-offset-8 decoration-accent decoration-2'
@@ -106,13 +109,14 @@ export default function Navbar() {
             href={PROFILE.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 min-h-[44px] px-4 inline-flex items-center text-xs font-mono font-medium whitespace-nowrap shrink-0 border border-control-border text-ink hover:border-ink hover:bg-ink hover:text-canvas active:translate-y-px transition-colors"
+            className="btn ml-1 shrink-0"
           >
             CV PDF
           </a>
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="md:hidden min-h-[44px] px-3 -mr-2 border border-control-border text-ink hover:border-ink active:bg-surface inline-flex items-center gap-2 transition-colors"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -120,7 +124,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
         >
-          <span className="font-mono text-xs font-medium">
+          <span className="text-sm font-medium">
             {menuOpen ? 'Close' : 'Menu'}
           </span>
           <svg
@@ -144,15 +148,15 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden bg-canvas border-b border-rule px-5 sm:px-8 py-4 flex flex-col gap-1"
+          className="md:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas border-y border-ink px-5 sm:px-8 pt-2 pb-5 flex flex-col"
         >
           {NAV_ITEMS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={() => setMenuOpen(false)}
-              className={`min-h-[44px] flex items-center text-sm border-b border-rule last:border-b-0 ${
-                active === id ? 'text-ink font-semibold' : 'text-muted'
+              className={`min-h-[52px] flex items-center font-display text-xl tracking-[-0.02em] border-b border-rule ${
+                active === id ? 'text-accent font-semibold' : 'text-ink'
               }`}
             >
               {label}
@@ -164,7 +168,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="min-h-[44px] inline-flex items-center justify-center text-xs font-mono font-medium border border-control-border text-ink hover:border-ink active:bg-surface"
+              className="btn"
             >
               General CV
             </a>
@@ -173,7 +177,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="min-h-[44px] inline-flex items-center justify-center text-xs font-mono font-medium border border-control-border text-ink hover:border-ink active:bg-surface"
+              className="btn"
             >
               Research CV
             </a>

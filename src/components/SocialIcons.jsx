@@ -45,9 +45,10 @@ export default function SocialIcons({ className = '' }) {
             >
               <path d={path} />
             </svg>
-            <span className="font-mono text-xs underline underline-offset-4 decoration-control-border hover:decoration-accent">
+            <span className="font-medium underline underline-offset-4">
               {label}
             </span>
+            {external && <span className="sr-only"> (opens in new tab)</span>}
           </a>
         )
       })}

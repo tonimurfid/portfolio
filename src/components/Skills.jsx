@@ -2,32 +2,29 @@ import { SKILL_GROUPS } from '../data/portfolio'
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-14 sm:py-20">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="mb-9 sm:mb-11">
-          <h2 className="font-display font-bold text-3xl sm:text-4xl leading-[1.12] tracking-[-0.02em] text-ink">
-            Technical Stack
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            Frameworks, tooling, and infrastructure used across research and production.
-          </p>
-        </div>
+    <section id="skills" className="py-20 lg:py-28">
+      <div className="shell">
+        <h2 className="section-title text-ink">Technical Stack</h2>
+        <p className="mt-4 text-base text-muted">
+          Frameworks, tooling, and infrastructure used across research and production.
+        </p>
 
-        <dl className="border-y border-rule divide-y divide-rule">
+        <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10">
           {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.category}
-              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-baseline"
-            >
-              <dt className="md:col-span-4 font-mono text-xs uppercase tracking-[0.06em] text-muted">
+            <div key={group.category} className="border-t-2 border-ink pt-4">
+              <h3 className="text-base font-semibold leading-snug text-ink lg:min-h-[2.75rem] xl:min-h-0">
                 {group.category}
-              </dt>
-              <dd className="md:col-span-8 text-[15px] sm:text-base text-ink leading-relaxed">
-                {group.items.join(', ')}
-              </dd>
+              </h3>
+              <ul className="mt-3 columns-2 sm:columns-1 gap-x-6 text-base leading-snug text-muted">
+                {group.items.map((item) => (
+                  <li key={item} className="pb-2 break-inside-avoid">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   )
