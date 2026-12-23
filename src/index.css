@@ -99,30 +99,33 @@
 
 /* Hero: the name sits between the colour field and the cut-out portrait. */
 .stage {
+  --h: max(26rem, min(calc(100svh - 19.5rem), 56vw));
+  --photo-width: calc(var(--h) * 1.08);
+  --photo-left: calc(47.8vw - var(--photo-width) * 0.555);
+  --photo-top: 0px;
   position: relative;
   overflow: clip;
   isolation: isolate;
-  height: max(26rem, min(calc(100svh - 19.5rem), 56vw));
+  height: var(--h);
   background-color: var(--color-batik);
   color: var(--color-night);
 }
 
 .stage-photo {
-  --focus: 50% 28%;
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--focus);
-  pointer-events: none;
+  z-index: 1;
+  left: var(--photo-left);
+  top: var(--photo-top);
+  width: var(--photo-width);
+  max-width: none;
+  height: auto;
 }
 
 .stage-name {
   position: absolute;
-  font-size: 10.7vw;
+  font-size: 11.8vw;
   font-weight: 900;
-  font-stretch: 72%;
+  font-stretch: 74%;
   line-height: 0.74;
   letter-spacing: -0.035em;
   text-transform: uppercase;
@@ -145,36 +148,19 @@
 
 /* Repeats the last name in white, only where it crosses the portrait. */
 .stage-front {
+  position: absolute;
+  inset: 0;
   z-index: 2;
   color: var(--color-canvas);
-  mask-image: url("/portrait-cutout.webp");
-  mask-size: cover;
-  mask-position: var(--focus);
-}
-
-.stage-original {
-  z-index: 3;
-  mask-image: radial-gradient(
-    circle var(--lens, 0px) at var(--x, 50%) var(--y, 50%),
-    #000 98%,
-    transparent 100%
-  );
-}
-
-.stage[data-original="true"] .stage-original {
-  mask-image: none;
+  mask: url("/portrait-cutout.webp") var(--photo-left) var(--photo-top) / var(--photo-width) auto no-repeat;
 }
 
 @media (width < 48rem) {
   .stage {
-    height: 150vw;
-  }
-
-  .stage-photo {
-    top: auto;
-    bottom: 0;
-    height: 120vw;
-    --focus: 53% 100%;
+    --h: 138vw;
+    --photo-width: 112vw;
+    --photo-left: -10vw;
+    --photo-top: 35vw;
   }
 
   .stage-name {
@@ -194,7 +180,7 @@
   }
 
   .name-last {
-    bottom: 3.5rem;
+    bottom: 5vw;
   }
 }
 

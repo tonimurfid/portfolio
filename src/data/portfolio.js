@@ -9,7 +9,6 @@ export const PROFILE = {
   orcidId: '0009-0007-2195-9615',
   cvUrl: '/cv.pdf',
   researchCvUrl: '/cv-research.pdf',
-  photoUrl: '/profile.jpeg',
   cutoutUrl: '/portrait-cutout.webp',
   photoCaption: 'Universitas Brawijaya, Informatics Engineering (GPA 3.97 / 4.00)',
   headline:
