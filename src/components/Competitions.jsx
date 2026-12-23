@@ -2,7 +2,7 @@ import { COMPETITIONS } from '../data/portfolio'
 
 /* Type size follows the result: the better the placing, the larger the line. */
 const SCALE = [
-  'text-[17vw] lg:text-[12vw]',
+  'text-[17vw] lg:text-[13.5vw]',
   'text-[13vw] lg:text-[7.5vw]',
   'text-[11vw] lg:text-[5.5vw]',
   'text-[9vw] lg:text-[4vw]',
@@ -24,6 +24,16 @@ export default function Competitions() {
                 {item.award}
               </h3>
               <div className="lg:col-span-4 text-base leading-snug">
+                {item.photo && (
+                  <img
+                    src={item.photo.url}
+                    alt={item.photo.alt}
+                    width={item.photo.width}
+                    height={item.photo.height}
+                    loading="lazy"
+                    className="mb-4 w-full h-auto"
+                  />
+                )}
                 <p className="font-bold">{item.event}</p>
                 <p className="mt-1">{item.scope}</p>
                 <p className="mt-1">

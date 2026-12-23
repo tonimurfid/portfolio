@@ -21,7 +21,7 @@ Pacing and technique only. No layout, copy, or asset is reused.
 - **Work:** Each chapter shows its real result: the drafting time, one dot for each of the 245 overlapping IDs, the error value, or a screenshot of the live product. The domain filter is gone, since five projects do not need one.
 - **Experience:** One disclosure row per role with its bar on a shared time scale. Full detail stays available.
 - **Research:** Bars show what accuracy remains and what was lost, starting at chance level.
-- **Competitions:** Type size follows the placing.
+- **Competitions:** Type size follows the placing. The win carries a real photo from the final.
 - **Copy rules:** No eyebrows, section numbers, middle dots, or decorative arrows. `typeset()` renders `->` and `+/-` as "to" and "±".
 - **Surfaces:** Flat and square. No shadows, blur, gradients, or glass.
 - **Motion:** Bars that draw on scroll, and hover states. All off or instant under reduced motion.

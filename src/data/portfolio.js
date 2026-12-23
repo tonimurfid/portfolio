@@ -268,6 +268,12 @@ export const COMPETITIONS = [
     event: 'Hackathon elevAIte Indonesia Brawijaya Hub',
     scope: 'AI/ML Engineer, food spoilage prediction system (Kulkita)',
     organizer: 'Microsoft IDN & Biji-biji Initiative',
+    photo: {
+      url: '/hackathon-1st.webp',
+      alt: 'Fatoni holding the first place board, "Juara 1", at the elevAIte Indonesia hackathon final',
+      width: 1100,
+      height: 900,
+    },
   },
   {
     date: 'Oct 2025',
